@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title><Mahasiswa></title>
+</head>
+<body>
+    <h2>Hallo Yorobun!</h2>
+    <form action="/data" method="POST">
+        <label>Nama:</label><br>
+        <input type="text" name="input_nama" required><br><br>
+
+        <label>NIM:</label><br>
+        <input type="text" name="input_nim" required><br><br>
+
+        <button type="submit">Kirim</button>
+    </form>
+
+    {% if kirim_nama and kirim_nim %}
+        <p> class="hasil">Nama: {{ kirim_nama }}</p>
+        <p> class="hasil">NIM: {{ kirim_nim }}</p>
+    {% endif %}
+    
+</body>
+</html>
